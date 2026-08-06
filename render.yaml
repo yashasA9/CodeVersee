@@ -2,42 +2,144 @@ services:
   - type: web
     name: codeverse
     runtime: node
-
     plan: free
-
-    buildCommand: npm install && npm run build
-
-    startCommand: npm start
 
     autoDeploy: true
 
+    buildCommand: |
+      npm install
+      npm run build
+
+    startCommand: npm start
+
+    healthCheckPath: /
+
     envVars:
       - key: NODE_VERSION
-        value: 24
+        value: "24"
+
+      - key: NODE_ENV
+        value: "production"
 
       - key: PORT
+        value: "10000"
+
+      - key: HOST
+        value: "0.0.0.0"
+
+      - key: APP_URL
+        sync: false
+
+      - key: CORS_ORIGINS
         sync: false
 
       - key: GEMINI_API_KEY
         sync: false
 
       - key: GEMINI_MODEL
-        value: gemini-3.5-flash
+        value: "gemini-3.5-flash"
 
-      - key: APP_URL
-        sync: false
+      - key: GEMINI_MAX_OUTPUT_TOKENS
+        value: "8192"
 
-      - key: HOST
-        value: 0.0.0.0
-
-      - key: CORS_ORIGINS
-        sync: false
+      - key: AI_MAX_ATTACHMENT_BYTES
+        value: "1048576"
 
       - key: JSON_BODY_LIMIT
-        value: 10mb
+        value: "10mb"
 
       - key: CODE_EXECUTION_TIMEOUT_MS
         value: "10000"
 
       - key: PACKAGE_INSTALL_TIMEOUT_MS
         value: "120000"
+
+      - key: CODEVERSE_PYTHON_COMMAND
+        value: "python3"
+
+      - key: CODEVERSE_NODE_COMMAND
+        value: "node"
+
+      - key: CODEVERSE_NPM_COMMAND
+        value: "npm"
+
+      - key: CODEVERSE_GCC_COMMAND
+        value: "gcc"
+
+      - key: CODEVERSE_CPP_COMMAND
+        value: "g++"
+
+      - key: CODEVERSE_JAVA_COMMAND
+        value: "java"
+
+      - key: CODEVERSE_JAVAC_COMMAND
+        value: "javac"
+
+      - key: CODEVERSE_GO_COMMAND
+        value: "go"
+
+      - key: CODEVERSE_RUST_COMMAND
+        value: "rustc"
+
+      - key: CODEVERSE_RUST_TARGET
+        value: "x86_64-unknown-linux-gnu"
+
+      - key: CODEVERSE_RUST_LINKER
+        value: "gcc"
+
+      - key: NPM_REGISTRY_URL
+        value: "https://registry.npmjs.org"
+
+      - key: PYPI_URL
+        value: "https://pypi.org"
+
+      - key: PACKAGE_SEARCH_RESULT_LIMIT
+        value: "12"
+
+      - key: COLLAB_MAX_PARTICIPANTS
+        value: "8"
+
+      - key: COLLAB_MAX_CHAT_MESSAGE_LENGTH
+        value: "2000"
+
+      - key: COLLAB_MAX_FILES
+        value: "200"
+
+      - key: COLLAB_MAX_FILE_BYTES
+        value: "1048576"
+
+      - key: COLLAB_ROOM_ID_LENGTH
+        value: "8"
+
+      - key: COLLAB_PING_TIMEOUT_MS
+        value: "60000"
+
+      - key: COLLAB_PING_INTERVAL_MS
+        value: "25000"
+
+      - key: COLLAB_RECOVERY_DURATION_MS
+        value: "120000"
+
+      - key: COLLAB_MAX_ACTIVITY_ITEMS
+        value: "500"
+
+      - key: COLLAB_ACTIVITY_SNIPPET_CHARS
+        value: "500"
+
+      - key: COLLAB_ROOMS_FILE
+        value: "collaboration-rooms.json"
+
+      - key: COLLAB_PERSIST_DEBOUNCE_MS
+        value: "250"
+
+      - key: COLLAB_MIN_PASSWORD_LENGTH
+        value: "6"
+
+      - key: COLLAB_MAX_PASSWORD_LENGTH
+        value: "128"
+
+      - key: CODEVERSE_DATA_DIR
+        value: ".codeverse"
+
+      - key: TERMINAL_DISPLAY_CWD
+        value: "/workspace/codeverse"
