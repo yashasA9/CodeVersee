@@ -1,0 +1,6 @@
+{
+  "name": "CodeVerse",
+  "description": "Build Together. Code Smarter. Modern browser-based cloud IDE with Monaco editor, live code execution, interactive terminal, HTML/CSS live preview, search, and command palette.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

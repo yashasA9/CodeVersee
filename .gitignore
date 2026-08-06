@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+build/
+
+# Environment
+.env
+.env.local
+.env.development.local
+.env.production.local
+.env.test.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Cache
+.cache/
+.eslintcache
+.codeverse/
+
+# Coverage
+coverage/
+
+# Temporary
+*.tmp
+*.temp
+
+# Runtime
+*.pid
+
+# VS Code
+.vscode/
+.history/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Render
+.render/
+
+# Bun
+bun.lockb
+
+# Keep this file
+!.env.example
